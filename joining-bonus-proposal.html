@@ -269,10 +269,11 @@
     </div>
     <div class="sim-results">
       <div class="sim-stat"><div class="s-lbl">Monthly Bonus Cost</div><div class="s-val" id="outCost" style="color:#f59e0b">&#8377;75,000</div></div>
-      <div class="sim-stat"><div class="s-lbl">Extra Listings / Month</div><div class="s-val" id="outList">+2,500</div></div>
-      <div class="sim-stat"><div class="s-lbl">Projected Revenue (@ &#8377;261)</div><div class="s-val" id="outRev">&#8377;6,52,500</div></div>
-      <div class="sim-stat"><div class="s-lbl">Net Gain / ROI</div><div class="s-val" id="outRoi">8.7x</div></div>
+      <div class="sim-stat"><div class="s-lbl">Extra Listings / Month</div><div class="s-val" id="outList">+1,910</div></div>
+      <div class="sim-stat"><div class="s-lbl">Projected Revenue (@ &#8377;261)</div><div class="s-val" id="outRev">&#8377;4,98,510</div></div>
+      <div class="sim-stat"><div class="s-lbl">Net Gain / ROI</div><div class="s-val" id="outRoi">6.6x</div></div>
     </div>
+    <p id="simFormula" style="margin-top:12px;font-size:0.84rem;color:#94a3b8;"></p>
     <canvas id="projChart" style="max-height:260px;margin-top:18px;"></canvas>
   </div>
 </div>
@@ -326,17 +327,18 @@
     document.getElementById('lblAb').innerText = abs;
     document.getElementById('lblBonus').innerText = bonus;
     const cost = abs * bonus;
-    const extraListings = abs * 5; // conservative +5 listings/AB lift (vs ~3 baseline, ~8+ paid)
+    const extraListings = Math.round(abs * 3.82); // 6.85 listings/AB (Joining Bonus, outliers removed) - 3.03 listings/AB (Non-Bonus ₹0 baseline)
     const rev = extraListings * 261;
     const roi = (rev / cost).toFixed(1);
     document.getElementById('outCost').innerText = '₹' + cost.toLocaleString('en-IN');
     document.getElementById('outList').innerText = '+' + extraListings.toLocaleString('en-IN');
     document.getElementById('outRev').innerText = '₹' + rev.toLocaleString('en-IN');
     document.getElementById('outRoi').innerText = roi + 'x';
+    document.getElementById('simFormula').innerHTML = `<strong>Logic:</strong> Non-Bonus (₹0) ABs avg <strong>3.03</strong> listings/AB vs Joining Bonus (outliers removed) avg <strong>6.85</strong> listings/AB = <strong>+3.82 extra listings/AB</strong>. (${abs} ABs × 3.82 = <strong>+${extraListings.toLocaleString('en-IN')} listings</strong> × ₹261 = <strong>₹${rev.toLocaleString('en-IN')}</strong>)`;
 
     const months = ['Month 1', 'Month 2', 'Month 3', 'Month 4', 'Month 5', 'Month 6'];
-    const noBonus = months.map((_, i) => abs * 3 * (i + 1));
-    const withBonus = months.map((_, i) => abs * 8 * (i + 1));
+    const noBonus = months.map((_, i) => Math.round(abs * 3.03 * (i + 1)));
+    const withBonus = months.map((_, i) => Math.round(abs * 6.85 * (i + 1)));
     if (window.projChartObj) window.projChartObj.destroy();
     window.projChartObj = new Chart(document.getElementById('projChart'), {
       type: 'bar',
