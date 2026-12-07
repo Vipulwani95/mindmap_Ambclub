@@ -3,20 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ambassador Club — Overall Journey & Joining Bonus Proposal (Till Nov 2026)</title>
+  <title>Ambassador Club — Overall Journey & Joining Bonus Proposal (Jan 2022 – Nov 2026)</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-border: #334155;
+      --bg: #0b1120;
+      --card: #162032;
+      --card-border: #283548;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
       --green: #22c55e;
       --amber: #f59e0b;
       --rose: #f43f5e;
-      --indigo: #818cf8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -37,17 +36,15 @@
       background: var(--card); color: var(--accent); border: 1px solid var(--accent);
       padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.9rem;
     }
-    .nav-btn:hover { background: var(--accent); color: #0f172a; }
+    .nav-btn:hover { background: var(--accent); color: #0b1120; }
     .section-title {
-      font-size: 1.2rem; font-weight: 700; margin: 28px 0 14px; display: flex; align-items: center; gap: 8px;
+      font-size: 1.18rem; font-weight: 700; margin: 28px 0 14px; color: #fff;
     }
-    .grid-kpi {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px;
-    }
+    .grid-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
     .kpi {
       background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; padding: 16px;
     }
-    .kpi .label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .label { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
     .kpi .val { font-size: 1.55rem; font-weight: 700; margin-top: 4px; color: #fff; }
     .kpi .sub { font-size: 0.78rem; color: var(--green); margin-top: 4px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 18px; margin-top: 16px; }
@@ -67,19 +64,20 @@
     th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }
     tr.highlight { background: rgba(34, 197, 94, 0.12); font-weight: 700; }
     tr.baseline { background: rgba(244, 63, 94, 0.10); }
-    .pill {
-      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
-    }
-    .pill-green { background: rgba(34, 197, 94, 0.2); color: var(--green); }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
     .pill-rose { background: rgba(244, 63, 94, 0.2); color: var(--rose); }
-    .proposal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 14px; }
-    .prop-card {
-      background: linear-gradient(145deg, #1e293b, #0f172a);
-      border: 1px solid var(--card-border); border-radius: 12px; padding: 18px;
+    .sim-box {
+      background: linear-gradient(145deg, #162032, #0f172a);
+      border: 1px solid var(--accent); border-radius: 12px; padding: 20px; margin-top: 16px;
     }
-    .prop-card h4 { color: var(--amber); margin-bottom: 6px; font-size: 0.98rem; }
-    .prop-card p { color: #cbd5e1; font-size: 0.88rem; }
-    canvas { max-height: 300px; }
+    .sim-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .sim-controls label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+    .sim-controls input[type=range] { width: 100%; accent-color: var(--accent); }
+    .sim-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .sim-stat { background: rgba(15, 23, 42, 0.7); border: 1px solid var(--card-border); border-radius: 10px; padding: 14px; }
+    .sim-stat .s-lbl { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; }
+    .sim-stat .s-val { font-size: 1.35rem; font-weight: 700; color: var(--green); margin-top: 4px; }
+    canvas { max-height: 290px; }
     @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -87,43 +85,42 @@
 <div class="container">
   <div class="topbar">
     <div>
-      <h1>Ambassador Club — Overall Journey & Joining Bonus Proposal</h1>
-      <p>Data consolidated across 3–4 years of tracking sheets through <strong>Nov-2026</strong> (10,334 Ambassadors)</p>
+      <h1>Ambassador Club — Overall Journey &amp; Joining Bonus Proposal</h1>
+      <p>Consolidated from <strong>Jan 2022 – Nov 2026</strong> (10,334 Ambassadors across historical + 2026 sheets)</p>
     </div>
-    <a class="nav-btn" href="index.html">← Back to Mindmap</a>
+    <a class="nav-btn" href="index.html">&larr; Back to Mindmap</a>
   </div>
 
   <!-- 1. OVERALL CONTRIBUTION -->
-  <div class="section-title">1. Overall Ambassador Contribution (Till Nov-2026)</div>
+  <div class="section-title">1. Overall Ambassador Contribution (Jan 2022 – Nov 2026)</div>
   <div class="grid-kpi">
-    <div class="kpi"><div class="label">Total Ambassadors</div><div class="val">10,334</div><div class="sub">All-time submitters</div></div>
+    <div class="kpi"><div class="label">Total Ambassadors</div><div class="val">10,334</div><div class="sub">Jan 2022 – Nov 2026</div></div>
     <div class="kpi"><div class="label">Total Leads Shared</div><div class="val">36.64 L</div><div class="sub">3,664,302 leads</div></div>
     <div class="kpi"><div class="label">Workable Owners</div><div class="val">9.56 L</div><div class="sub">41.36% of 23.11 L unique</div></div>
     <div class="kpi"><div class="label">Listed Owners</div><div class="val">12.69 L</div><div class="sub">1,268,896 listings</div></div>
-    <div class="kpi"><div class="label">Paid Owners</div><div class="val">96,623</div><div class="sub">₹2.95 Cr paid to ABs</div></div>
-    <div class="kpi"><div class="label">Est. Revenue Generated</div><div class="val">₹33.12 Cr</div><div class="sub">@ ₹261 / listing</div></div>
+    <div class="kpi"><div class="label">Paid Owners</div><div class="val">96,623</div><div class="sub">&#8377;2.95 Cr paid to ABs</div></div>
+    <div class="kpi"><div class="label">Est. Revenue</div><div class="val">&#8377;33.12 Cr</div><div class="sub">@ &#8377;261 / listing</div></div>
   </div>
 
   <div class="evidence-box">
-    <h3>Why ₹261 / Listing Revenue? (Verified Benchmark)</h3>
+    <h3>Why &#8377;261 / Listing Revenue? (Reference)</h3>
     <p>
-      From our Starship / Metabase revenue tracking (<code>Question 82601: Ambassdor Activated Owners, Plans Total Revenue</code>) and the
-      <code>Joining Bonus Pivot</code>, <strong>426</strong> Ambassador-sourced listings generated <strong>₹1,11,217</strong> in direct plan revenue —
-      an average of <strong>₹261 per listing</strong>. Applying this conservative ₹261/listing benchmark across all 12.69 Lakh listings gives
-      <strong>₹33.12 Cr</strong> in total revenue contribution.
+      From our existing <code>Joining Bonus Pivot</code> in <code>Ambassador Journey Analysis</code>, <strong>426</strong> Ambassador-sourced listings
+      generated <strong>&#8377;1,11,217</strong> in plan revenue — an average of <strong>&#8377;261 per listing</strong>.
+      Applying this &#8377;261/listing benchmark across all 12.69 Lakh listings gives <strong>&#8377;33.12 Cr</strong> in estimated revenue.
     </p>
   </div>
 
   <!-- 2. VISUAL CHARTS -->
-  <div class="section-title">2. Joining Bonus Impact — Visual Comparison</div>
+  <div class="section-title">2. Visual Insights: 2026 Monthly Scale &amp; Joining Bonus Impact</div>
   <div class="grid-2">
     <div class="card">
-      <h3>Retention &amp; Quality: Joining Bonus (371 ABs) vs Non-Bonus ₹0 (8,498 ABs)</h3>
-      <canvas id="retentionChart"></canvas>
+      <h3>2026 Monthly Lead Volume (Jan – Nov 2026: 20.88 Lakh Leads)</h3>
+      <canvas id="monthlyChart"></canvas>
     </div>
     <div class="card">
-      <h3>5 Joining Bonus Experiments — Listings &amp; Est. Revenue (₹)</h3>
-      <canvas id="cohortChart"></canvas>
+      <h3>Retention &amp; Quality: Joining Bonus (371 ABs) vs Non-Bonus &#8377;0 (8,498 ABs)</h3>
+      <canvas id="retentionChart"></canvas>
     </div>
   </div>
 
@@ -134,7 +131,7 @@
       <h3>5 Joining Bonus Experiments (371 Matched ABs)</h3>
       <table>
         <thead>
-          <tr><th>Cohort Date</th><th>ABs</th><th>Active Days</th><th>Active Months</th><th>Workable %</th><th>Listings</th><th>Est. Rev (₹)</th></tr>
+          <tr><th>Cohort Date</th><th>ABs</th><th>Active Days</th><th>Active Months</th><th>Workable %</th><th>Listings</th><th>Est. Rev (&#8377;)</th></tr>
         </thead>
         <tbody>
           <tr><td>20 Feb 2025</td><td>130</td><td>4.14</td><td>1.97</td><td>37.66%</td><td>318</td><td>82,998</td></tr>
@@ -155,42 +152,69 @@
         </thead>
         <tbody>
           <tr class="baseline"><td>0 (Non-Bonus) <span class="pill pill-rose">Baseline</span></td><td>8,498</td><td>2.19</td><td>1.62</td><td>29.64%</td><td>25,740</td></tr>
-          <tr><td>₹150</td><td>247</td><td>7.30</td><td>3.43</td><td>31.35%</td><td>1,962</td></tr>
-          <tr><td>₹300</td><td>49</td><td>11.45</td><td>6.69</td><td>28.93%</td><td>870</td></tr>
-          <tr><td>₹450</td><td>14</td><td>21.71</td><td>9.43</td><td>32.08%</td><td>357</td></tr>
-          <tr><td>₹500</td><td>314</td><td>6.79</td><td>4.33</td><td>32.45%</td><td>3,805</td></tr>
-          <tr><td>&gt; ₹500 (Top Earners)</td><td>814</td><td>78.87</td><td>39.82</td><td>41.87%</td><td>1,228,877</td></tr>
-          <tr class="highlight"><td>Outliers Removed (₹1–₹5,000)</td><td>1,539</td><td>12.86</td><td>8.13</td><td>33.65%</td><td>43,569</td></tr>
+          <tr><td>&#8377;150</td><td>247</td><td>7.30</td><td>3.43</td><td>31.35%</td><td>1,962</td></tr>
+          <tr><td>&#8377;300</td><td>49</td><td>11.45</td><td>6.69</td><td>28.93%</td><td>870</td></tr>
+          <tr><td>&#8377;450</td><td>14</td><td>21.71</td><td>9.43</td><td>32.08%</td><td>357</td></tr>
+          <tr><td>&#8377;500</td><td>314</td><td>6.79</td><td>4.33</td><td>32.45%</td><td>3,805</td></tr>
+          <tr><td>&gt; &#8377;500 (Top Earners)</td><td>814</td><td>78.87</td><td>39.82</td><td>41.87%</td><td>1,228,877</td></tr>
+          <tr class="highlight"><td>Outliers Removed (&#8377;1–&#8377;5,000)</td><td>1,539</td><td>12.86</td><td>8.13</td><td>33.65%</td><td>43,569</td></tr>
         </tbody>
       </table>
     </div>
   </div>
 
-  <!-- 4. WHY LAUNCH TODAY -->
-  <div class="section-title">4. Why Joining Bonus Works &amp; Why We Should Launch Today</div>
-  <div class="proposal-grid">
-    <div class="prop-card">
-      <h4>2.7x Longer Retention</h4>
-      <p>Non-bonus (₹0) Ambassadors drop off after <strong>2.19 active days</strong> (1.62 months). Joining Bonus Ambassadors stay active for <strong>5.96 days</strong> (3.04 months) — nearly 3x longer.</p>
+  <!-- 4. INTERACTIVE PROJECTION -->
+  <div class="section-title">4. Interactive Projection: If We Launch Joining Bonus Today</div>
+  <div class="sim-box">
+    <div class="sim-controls">
+      <div>
+        <label>New &#8377;0 Ambassadors Targeted / Month: <strong id="lblAb">500</strong></label>
+        <input type="range" id="inpAb" min="100" max="2000" step="50" value="500" oninput="updateSim()" />
+      </div>
+      <div>
+        <label>Joining Bonus per AB (&#8377;): <strong id="lblBonus">150</strong></label>
+        <input type="range" id="inpBonus" min="50" max="500" step="25" value="150" oninput="updateSim()" />
+      </div>
     </div>
-    <div class="prop-card">
-      <h4>+24% Higher Lead Quality</h4>
-      <p>Workable owner rate jumps from <strong>29.64%</strong> (non-bonus) to <strong>53.92%</strong> (Joining Bonus), meaning Ambassadors share cleaner, higher-intent owner leads.</p>
-    </div>
-    <div class="prop-card">
-      <h4>Expected Impact If Launched Today</h4>
-      <p>Converting even <strong>500</strong> new ₹0 Ambassadors/month with a Joining Bonus can lift their output from ~3 listings/AB to ~10–15+ listings/AB, adding <strong>3,500–6,000+ extra listings</strong> (~<strong>₹9–15 Lakhs/month</strong> in revenue).</p>
+    <div class="sim-results">
+      <div class="sim-stat"><div class="s-lbl">Monthly Bonus Cost</div><div class="s-val" id="outCost" style="color:#f59e0b">&#8377;75,000</div></div>
+      <div class="sim-stat"><div class="s-lbl">Extra Listings / Month</div><div class="s-val" id="outList">+2,500</div></div>
+      <div class="sim-stat"><div class="s-lbl">Projected Revenue (@ &#8377;261)</div><div class="s-val" id="outRev">&#8377;6,52,500</div></div>
+      <div class="sim-stat"><div class="s-lbl">Net Gain / ROI</div><div class="s-val" id="outRoi">8.7x</div></div>
     </div>
   </div>
 </div>
 
 <script>
+  new Chart(document.getElementById('monthlyChart'), {
+    type: 'line',
+    data: {
+      labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'],
+      datasets: [{
+        label: '2026 Leads Shared',
+        data: [141122, 142928, 163353, 179309, 207350, 229747, 202812, 208045, 217650, 188822, 207132],
+        borderColor: '#38bdf8',
+        backgroundColor: 'rgba(56, 189, 248, 0.15)',
+        fill: true,
+        tension: 0.3
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { labels: { color: '#e2e8f0' } } },
+      scales: {
+        x: { ticks: { color: '#94a3b8' }, grid: { color: '#283548' } },
+        y: { ticks: { color: '#94a3b8' }, grid: { color: '#283548' } }
+      }
+    }
+  });
+
   new Chart(document.getElementById('retentionChart'), {
     type: 'bar',
     data: {
       labels: ['Avg Active Days', 'Avg Active Months', 'Workable %'],
       datasets: [
-        { label: 'Non-Bonus (₹0 Earned)', data: [2.19, 1.62, 29.64], backgroundColor: 'rgba(244, 63, 94, 0.75)' },
+        { label: 'Non-Bonus (&#8377;0 Earned)', data: [2.19, 1.62, 29.64], backgroundColor: 'rgba(244, 63, 94, 0.75)' },
         { label: 'Joining Bonus (371 ABs)', data: [5.96, 3.04, 53.92], backgroundColor: 'rgba(34, 197, 94, 0.80)' }
       ]
     },
@@ -198,29 +222,27 @@
       responsive: true,
       plugins: { legend: { labels: { color: '#e2e8f0' } } },
       scales: {
-        x: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } },
-        y: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } }
+        x: { ticks: { color: '#94a3b8' }, grid: { color: '#283548' } },
+        y: { ticks: { color: '#94a3b8' }, grid: { color: '#283548' } }
       }
     }
   });
 
-  new Chart(document.getElementById('cohortChart'), {
-    type: 'bar',
-    data: {
-      labels: ['20 Feb 25', '4 Apr 25', '17 Apr 25', '24 Apr 25', '21 May 25'],
-      datasets: [
-        { label: 'Total Listings', data: [318, 76, 16953, 1885, 69], backgroundColor: 'rgba(56, 189, 248, 0.80)' }
-      ]
-    },
-    options: {
-      responsive: true,
-      plugins: { legend: { labels: { color: '#e2e8f0' } } },
-      scales: {
-        x: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } },
-        y: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } }
-      }
-    }
-  });
+  function updateSim() {
+    const abs = +document.getElementById('inpAb').value;
+    const bonus = +document.getElementById('inpBonus').value;
+    document.getElementById('lblAb').innerText = abs;
+    document.getElementById('lblBonus').innerText = bonus;
+    const cost = abs * bonus;
+    const extraListings = abs * 5; // conservative +5 listings/AB lift (vs ~3 baseline, ~8+ paid)
+    const rev = extraListings * 261;
+    const roi = (rev / cost).toFixed(1);
+    document.getElementById('outCost').innerText = '₹' + cost.toLocaleString('en-IN');
+    document.getElementById('outList').innerText = '+' + extraListings.toLocaleString('en-IN');
+    document.getElementById('outRev').innerText = '₹' + rev.toLocaleString('en-IN');
+    document.getElementById('outRoi').innerText = roi + 'x';
+  }
+  updateSim();
 </script>
 </body>
 </html>
