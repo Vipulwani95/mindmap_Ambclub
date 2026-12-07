@@ -273,6 +273,7 @@
       <div class="sim-stat"><div class="s-lbl">Projected Revenue (@ &#8377;261)</div><div class="s-val" id="outRev">&#8377;6,52,500</div></div>
       <div class="sim-stat"><div class="s-lbl">Net Gain / ROI</div><div class="s-val" id="outRoi">8.7x</div></div>
     </div>
+    <canvas id="projChart" style="max-height:260px;margin-top:18px;"></canvas>
   </div>
 </div>
 
@@ -332,6 +333,29 @@
     document.getElementById('outList').innerText = '+' + extraListings.toLocaleString('en-IN');
     document.getElementById('outRev').innerText = '₹' + rev.toLocaleString('en-IN');
     document.getElementById('outRoi').innerText = roi + 'x';
+
+    const months = ['Month 1', 'Month 2', 'Month 3', 'Month 4', 'Month 5', 'Month 6'];
+    const noBonus = months.map((_, i) => abs * 3 * (i + 1));
+    const withBonus = months.map((_, i) => abs * 8 * (i + 1));
+    if (window.projChartObj) window.projChartObj.destroy();
+    window.projChartObj = new Chart(document.getElementById('projChart'), {
+      type: 'bar',
+      data: {
+        labels: months,
+        datasets: [
+          { label: 'Without Joining Bonus (Cumulative Listings)', data: noBonus, backgroundColor: 'rgba(244, 63, 94, 0.75)' },
+          { label: 'With Joining Bonus (Cumulative Listings)', data: withBonus, backgroundColor: 'rgba(34, 197, 94, 0.80)' }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { labels: { color: '#e2e8f0' } } },
+        scales: {
+          x: { ticks: { color: '#94a3b8' }, grid: { color: '#283548' } },
+          y: { ticks: { color: '#94a3b8' }, grid: { color: '#283548' } }
+        }
+      }
+    });
   }
   updateSim();
 
