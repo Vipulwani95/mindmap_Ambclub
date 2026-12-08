@@ -273,10 +273,10 @@
   new Chart(document.getElementById('monthlyChart'), {
     type: 'line',
     data: {
-      labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'],
+      labels: MOM_DATA.map(d => d.m.slice(5,7) + '-' + d.m.slice(0,4)),
       datasets: [{
-        label: '2026 Leads Shared',
-        data: [141122, 142928, 163353, 179309, 207350, 229747, 202812, 208045, 217650, 188822, 207132],
+        label: 'Leads Shared (Jun 2022 – Nov 2026)',
+        data: MOM_DATA.map(d => d.leads),
         borderColor: '#38bdf8',
         backgroundColor: 'rgba(56, 189, 248, 0.15)',
         fill: true,
