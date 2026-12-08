@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ambassador Club — Referral Program Performance &amp; Proposal</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root { --bg:#0b1120; --card:#162032; --card-border:#283548; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --green:#22c55e; --amber:#f59e0b; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; padding:24px; }
+    .container { max-width:1280px; margin:0 auto; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:24px; padding-bottom:16px; border-bottom:1px solid var(--card-border); }
+    .topbar h1 { font-size:1.65rem; font-weight:700; color:#fff; }
+    .topbar p { color:var(--muted); font-size:0.92rem; }
+    .nav-btn { background:var(--card); color:var(--accent); border:1px solid var(--accent); padding:8px 16px; border-radius:8px; text-decoration:none; font-weight:600; font-size:0.9rem; margin-left:8px; }
+    .nav-btn:hover { background:var(--accent); color:#0b1120; }
+    .section-title { font-size:1.18rem; font-weight:700; margin:26px 0 14px; color:#fff; }
+    .grid-kpi { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; }
+    .kpi { background:var(--card); border:1px solid var(--card-border); border-radius:12px; padding:16px; }
+    .kpi .label { color:var(--muted); font-size:0.78rem; text-transform:uppercase; }
+    .kpi .val { font-size:1.55rem; font-weight:700; margin-top:4px; color:#fff; }
+    .kpi .sub { font-size:0.78rem; color:var(--green); margin-top:4px; }
+    .card { background:var(--card); border:1px solid var(--card-border); border-radius:12px; padding:20px; margin-top:16px; }
+    .evidence-box { background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.35); border-radius:12px; padding:18px; margin-top:16px; }
+    .evidence-box h3 { color:var(--accent); margin-bottom:8px; font-size:1.02rem; }
+    canvas { max-height:320px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <div>
+      <h1>Ambassador Club — Referral Program</h1>
+      <p>Organic performance of <strong>315 Referred ABs</strong> (&#8377;0 referral spend) &amp; proposed incentive structure</p>
+    </div>
+    <div>
+      <a class="nav-btn" href="joining-bonus-proposal.html">Joining Bonus Proposal</a>
+      <a class="nav-btn" href="index.html">&larr; Mindmap</a>
+    </div>
+  </div>
+
+  <div class="section-title">1. All-Time Organic Referral Contribution (&#8377;0 Cost)</div>
+  <div class="grid-kpi">
+    <div class="kpi"><div class="label">Referred ABs</div><div class="val">315</div><div class="sub">45 active submitters</div></div>
+    <div class="kpi"><div class="label">Leads Shared</div><div class="val">4.01 L</div><div class="sub">401,119 leads</div></div>
+    <div class="kpi"><div class="label">Workable Owners</div><div class="val">1.10 L</div><div class="sub">109,741 owners</div></div>
+    <div class="kpi"><div class="label">Total Listings</div><div class="val">35,285</div><div class="sub">All-time till Nov-2026</div></div>
+    <div class="kpi"><div class="label">Est. Revenue (@ &#8377;261)</div><div class="val">&#8377;92.09 L</div><div class="sub">&#8377;0 referral cost spent</div></div>
+  </div>
+
+  <div class="section-title">2. Month-on-Month Referral Listings &amp; Revenue</div>
+  <div class="card">
+    <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:14px;">
+      <label style="font-size:0.85rem;color:#94a3b8;">From: <select id="selFrom" onchange="renderRef()" style="background:#0b1120;color:#fff;border:1px solid #283548;padding:6px 10px;border-radius:6px;"></select></label>
+      <label style="font-size:0.85rem;color:#94a3b8;">To: <select id="selTo" onchange="renderRef()" style="background:#0b1120;color:#fff;border:1px solid #283548;padding:6px 10px;border-radius:6px;"></select></label>
+      <button onclick="setRange('2026-01','2026-11')" style="background:#283548;color:#38bdf8;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:0.8rem;font-weight:600;">All 2026</button>
+      <button onclick="setRange('2026-07','2026-11')" style="background:#283548;color:#38bdf8;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:0.8rem;font-weight:600;">Last 5 Months</button>
+    </div>
+    <div class="grid-kpi" style="margin-bottom:16px;">
+      <div class="kpi"><div class="label">Filtered Listings</div><div class="val" id="fLo">-</div></div>
+      <div class="kpi"><div class="label">Filtered Est. Revenue (@ &#8377;261)</div><div class="val" id="fRev">-</div></div>
+    </div>
+    <canvas id="refMomChart"></canvas>
+  </div>
+
+  <div class="section-title">3. Proposed Referral Program Structure</div>
+  <div class="evidence-box">
+    <h3>Zero-Cost Proof &rarr; Incentivized Scale</h3>
+    <p>Even with <strong>&#8377;0 referral spend</strong>, 315 referred ABs delivered <strong>35,285 listings</strong> and <strong>&#8377;92.09 Lakhs</strong> in estimated revenue.</p>
+    <ul style="margin-top:12px;padding-left:20px;color:#cbd5e1;font-size:0.93rem;line-height:1.85;">
+      <li><strong>New Referred AB Bonus:</strong> <strong>&#8377;400</strong> to each AB who joins through the Referral Program.</li>
+      <li><strong>Referrer Incentive:</strong> <strong>&#8377;100 per apartment listing</strong> to the referrer AB for every listing brought by their referred AB.</li>
+      <li><strong>Why It Works:</strong> Aligns referrer incentives with <em>verified apartment listings</em> (not just signups), while &#8377;400 onboarding bonus drives fast activation.</li>
+    </ul>
+  </div>
+</div>
+<script>
+  const REF_MOM = [{"m":"2026-01","lo":1260,"rev":328860},{"m":"2026-02","lo":680,"rev":177480},{"m":"2026-03","lo":938,"rev":244818},{"m":"2026-04","lo":1320,"rev":344520},{"m":"2026-05","lo":1412,"rev":368532},{"m":"2026-06","lo":1956,"rev":510516},{"m":"2026-07","lo":1949,"rev":508689},{"m":"2026-08","lo":1864,"rev":486504},{"m":"2026-09","lo":1554,"rev":405594},{"m":"2026-10","lo":1722,"rev":449442},{"m":"2026-11","lo":644,"rev":168084}];
+  const selFrom = document.getElementById('selFrom'), selTo = document.getElementById('selTo');
+  REF_MOM.forEach(d => { selFrom.add(new Option(d.m, d.m)); selTo.add(new Option(d.m, d.m)); });
+  selFrom.value = REF_MOM[0].m; selTo.value = REF_MOM[REF_MOM.length - 1].m;
+  let ch = null;
+  function setRange(a, b) {
+    if ([...selFrom.options].some(o => o.value === a)) selFrom.value = a;
+    if ([...selTo.options].some(o => o.value === b)) selTo.value = b;
+    renderRef();
+  }
+  function renderRef() {
+    const f = selFrom.value, t = selTo.value;
+    const sub = REF_MOM.filter(d => d.m >= f && d.m <= t);
+    document.getElementById('fLo').innerText = sub.reduce((a,b)=>a+b.lo,0).toLocaleString('en-IN');
+    document.getElementById('fRev').innerText = '₹' + sub.reduce((a,b)=>a+b.rev,0).toLocaleString('en-IN');
+    if (ch) ch.destroy();
+    ch = new Chart(document.getElementById('refMomChart'), {
+      type: 'bar',
+      data: {
+        labels: sub.map(d => d.m),
+        datasets: [{ label: 'Listings', data: sub.map(d => d.lo), backgroundColor: 'rgba(56, 189, 248, 0.80)' }]
+      },
+      options: { responsive: true, plugins: { legend: { labels: { color: '#e2e8f0' } } }, scales: { x: { ticks: { color: '#94a3b8' }, grid: { color: '#283548' } }, y: { ticks: { color: '#94a3b8' }, grid: { color: '#283548' } } } }
+    });
+  }
+  renderRef();
+</script>
+</body>
+</html>
