@@ -27,8 +27,6 @@
     document.getElementById('fLeads').innerText = sum('leads').toLocaleString('en-IN');
     document.getElementById('fWork').innerText = sum('wo').toLocaleString('en-IN');
     document.getElementById('fList').innerText = sum('lo').toLocaleString('en-IN');
-    document.getElementById('fPaid').innerText = sum('po').toLocaleString('en-IN');
-    document.getElementById('fPaidAmt').innerText = '₹' + sum('paid_amt').toLocaleString('en-IN');
     document.getElementById('fRev').innerText = '₹' + sum('rev').toLocaleString('en-IN');
     if (momChartObj) momChartObj.destroy();
     momChartObj = new Chart(document.getElementById('momChart'), {
@@ -37,8 +35,7 @@
         labels: sub.map(d => d.m),
         datasets: [
           { label: 'Listed Owners', data: sub.map(d => d.lo), backgroundColor: 'rgba(56, 189, 248, 0.75)' },
-          { label: 'Workable Owners', data: sub.map(d => d.wo), backgroundColor: 'rgba(34, 197, 94, 0.65)' },
-          { label: 'Paid Owners', data: sub.map(d => d.po), backgroundColor: 'rgba(245, 158, 11, 0.85)' }
+          { label: 'Workable Owners', data: sub.map(d => d.wo), backgroundColor: 'rgba(34, 197, 94, 0.65)' }
         ]
       },
       options: {
@@ -56,8 +53,7 @@
       data: {
         labels: sub.map(d => d.m),
         datasets: [
-          { label: 'Revenue (₹)', data: sub.map(d => d.rev), borderColor: '#22c55e', backgroundColor: 'rgba(34, 197, 94, 0.15)', fill: true, tension: 0.3 },
-          { label: 'Paid to ABs (₹)', data: sub.map(d => d.paid_amt), borderColor: '#f59e0b', backgroundColor: 'rgba(245, 158, 11, 0.12)', fill: true, tension: 0.3 }
+          { label: 'Revenue (₹)', data: sub.map(d => d.rev), borderColor: '#22c55e', backgroundColor: 'rgba(34, 197, 94, 0.15)', fill: true, tension: 0.3 }
         ]
       },
       options: {
@@ -166,7 +162,6 @@
     <div class="kpi"><div class="label">Total Leads Shared</div><div class="val">36.64 L</div><div class="sub">3,664,302 leads</div></div>
     <div class="kpi"><div class="label">Workable Owners</div><div class="val">11.45 L</div><div class="sub">49.57% of 23.11 L unique</div></div>
     <div class="kpi"><div class="label">Listed Owners</div><div class="val">2.46 L</div><div class="sub">245,778 listings</div></div>
-    <div class="kpi"><div class="label">Paid Owners</div><div class="val">96,623</div><div class="sub">&#8377;2.95 Cr paid to ABs</div></div>
     <div class="kpi"><div class="label">Est. Revenue</div><div class="val">&#8377;11.94 Cr</div><div class="sub">Starship 82601 + Avg</div></div>
   </div>
 
@@ -194,8 +189,6 @@
       <div class="kpi"><div class="label">Filtered Leads</div><div class="val" id="fLeads">-</div></div>
       <div class="kpi"><div class="label">Workable Owners</div><div class="val" id="fWork">-</div></div>
       <div class="kpi"><div class="label">Listed Owners</div><div class="val" id="fList">-</div></div>
-      <div class="kpi"><div class="label">Paid Owners</div><div class="val" id="fPaid">-</div></div>
-      <div class="kpi"><div class="label">Paid to ABs</div><div class="val" id="fPaidAmt">-</div></div>
       <div class="kpi"><div class="label">Est. Revenue (@ &#8377;261)</div><div class="val" id="fRev">-</div></div>
     </div>
     <canvas id="momChart" style="max-height:280px;"></canvas>
@@ -383,8 +376,6 @@
     document.getElementById('fLeads').innerText = sum('leads').toLocaleString('en-IN');
     document.getElementById('fWork').innerText = sum('wo').toLocaleString('en-IN');
     document.getElementById('fList').innerText = sum('lo').toLocaleString('en-IN');
-    document.getElementById('fPaid').innerText = sum('po').toLocaleString('en-IN');
-    document.getElementById('fPaidAmt').innerText = '₹' + sum('paid_amt').toLocaleString('en-IN');
     document.getElementById('fRev').innerText = '₹' + sum('rev').toLocaleString('en-IN');
     if (momChartObj) momChartObj.destroy();
     momChartObj = new Chart(document.getElementById('momChart'), {
@@ -393,8 +384,7 @@
         labels: sub.map(d => d.m),
         datasets: [
           { label: 'Listed Owners', data: sub.map(d => d.lo), backgroundColor: 'rgba(56, 189, 248, 0.75)' },
-          { label: 'Workable Owners', data: sub.map(d => d.wo), backgroundColor: 'rgba(34, 197, 94, 0.65)' },
-          { label: 'Paid Owners', data: sub.map(d => d.po), backgroundColor: 'rgba(245, 158, 11, 0.85)' }
+          { label: 'Workable Owners', data: sub.map(d => d.wo), backgroundColor: 'rgba(34, 197, 94, 0.65)' }
         ]
       },
       options: {
@@ -412,8 +402,7 @@
       data: {
         labels: sub.map(d => d.m),
         datasets: [
-          { label: 'Revenue (₹)', data: sub.map(d => d.rev), borderColor: '#22c55e', backgroundColor: 'rgba(34, 197, 94, 0.15)', fill: true, tension: 0.3 },
-          { label: 'Paid to ABs (₹)', data: sub.map(d => d.paid_amt), borderColor: '#f59e0b', backgroundColor: 'rgba(245, 158, 11, 0.12)', fill: true, tension: 0.3 }
+          { label: 'Revenue (₹)', data: sub.map(d => d.rev), borderColor: '#22c55e', backgroundColor: 'rgba(34, 197, 94, 0.15)', fill: true, tension: 0.3 }
         ]
       },
       options: {
