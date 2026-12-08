@@ -19,6 +19,30 @@
     if ([...selFrom.options].some(o => o.value === a)) selFrom.value = a;
     if ([...selTo.options].some(o => o.value === b)) selTo.value = b;
     renderMoM();
+  new Chart(document.getElementById('monthlyChart'), {
+    type: 'line',
+    data: {
+      labels: MOM_DATA.map(d => d.m.slice(5,7) + '-' + d.m.slice(0,4)),
+      datasets: [{
+        label: 'Leads Shared (Jun 2022 – Nov 2026)',
+        data: MOM_DATA.map(d => d.leads),
+        borderColor: '#38bdf8',
+        backgroundColor: 'rgba(56, 189, 248, 0.15)',
+        fill: true,
+        tension: 0.3
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { labels: { color: '#e2e8f0' } } },
+      scales: {
+        x: { ticks: { color: '#94a3b8' }, grid: { color: '#283548' } },
+        y: { ticks: { color: '#94a3b8' }, grid: { color: '#283548' } }
+      }
+    }
+  });
+
+
   }
   function renderMoM() {
     const f = selFrom.value, t = selTo.value;
@@ -67,6 +91,30 @@
     });
   }
   renderMoM();
+  new Chart(document.getElementById('monthlyChart'), {
+    type: 'line',
+    data: {
+      labels: MOM_DATA.map(d => d.m.slice(5,7) + '-' + d.m.slice(0,4)),
+      datasets: [{
+        label: 'Leads Shared (Jun 2022 – Nov 2026)',
+        data: MOM_DATA.map(d => d.leads),
+        borderColor: '#38bdf8',
+        backgroundColor: 'rgba(56, 189, 248, 0.15)',
+        fill: true,
+        tension: 0.3
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { labels: { color: '#e2e8f0' } } },
+      scales: {
+        x: { ticks: { color: '#94a3b8' }, grid: { color: '#283548' } },
+        y: { ticks: { color: '#94a3b8' }, grid: { color: '#283548' } }
+      }
+    }
+  });
+
+
 
 </script>
   <style>
@@ -270,29 +318,6 @@
 
 </div>
 <script>
-  new Chart(document.getElementById('monthlyChart'), {
-    type: 'line',
-    data: {
-      labels: MOM_DATA.map(d => d.m.slice(5,7) + '-' + d.m.slice(0,4)),
-      datasets: [{
-        label: 'Leads Shared (Jun 2022 – Nov 2026)',
-        data: MOM_DATA.map(d => d.leads),
-        borderColor: '#38bdf8',
-        backgroundColor: 'rgba(56, 189, 248, 0.15)',
-        fill: true,
-        tension: 0.3
-      }]
-    },
-    options: {
-      responsive: true,
-      plugins: { legend: { labels: { color: '#e2e8f0' } } },
-      scales: {
-        x: { ticks: { color: '#94a3b8' }, grid: { color: '#283548' } },
-        y: { ticks: { color: '#94a3b8' }, grid: { color: '#283548' } }
-      }
-    }
-  });
-
   new Chart(document.getElementById('retentionChart'), {
     type: 'bar',
     data: {
@@ -366,6 +391,30 @@
     if ([...selFrom.options].some(o => o.value === a)) selFrom.value = a;
     if ([...selTo.options].some(o => o.value === b)) selTo.value = b;
     renderMoM();
+  new Chart(document.getElementById('monthlyChart'), {
+    type: 'line',
+    data: {
+      labels: MOM_DATA.map(d => d.m.slice(5,7) + '-' + d.m.slice(0,4)),
+      datasets: [{
+        label: 'Leads Shared (Jun 2022 – Nov 2026)',
+        data: MOM_DATA.map(d => d.leads),
+        borderColor: '#38bdf8',
+        backgroundColor: 'rgba(56, 189, 248, 0.15)',
+        fill: true,
+        tension: 0.3
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { labels: { color: '#e2e8f0' } } },
+      scales: {
+        x: { ticks: { color: '#94a3b8' }, grid: { color: '#283548' } },
+        y: { ticks: { color: '#94a3b8' }, grid: { color: '#283548' } }
+      }
+    }
+  });
+
+
   }
   function renderMoM() {
     const f = selFrom.value, t = selTo.value;
@@ -414,6 +463,30 @@
     });
   }
   renderMoM();
+  new Chart(document.getElementById('monthlyChart'), {
+    type: 'line',
+    data: {
+      labels: MOM_DATA.map(d => d.m.slice(5,7) + '-' + d.m.slice(0,4)),
+      datasets: [{
+        label: 'Leads Shared (Jun 2022 – Nov 2026)',
+        data: MOM_DATA.map(d => d.leads),
+        borderColor: '#38bdf8',
+        backgroundColor: 'rgba(56, 189, 248, 0.15)',
+        fill: true,
+        tension: 0.3
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { labels: { color: '#e2e8f0' } } },
+      scales: {
+        x: { ticks: { color: '#94a3b8' }, grid: { color: '#283548' } },
+        y: { ticks: { color: '#94a3b8' }, grid: { color: '#283548' } }
+      }
+    }
+  });
+
+
 
 </script>
 </body>
