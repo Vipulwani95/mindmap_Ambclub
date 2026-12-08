@@ -269,6 +269,34 @@
     <p id="simFormula" style="margin-top:12px;font-size:0.84rem;color:#94a3b8;"></p>
     <canvas id="projChart" style="max-height:260px;margin-top:18px;"></canvas>
   </div>
+
+  <!-- 5. REFERRAL PROGRAM -->
+  <div class="section-title">5. Referral Program — Organic Performance &amp; Proposal</div>
+  <div class="grid-kpi">
+    <div class="kpi"><div class="label">Referred ABs</div><div class="val">315</div><div class="sub">45 active submitters</div></div>
+    <div class="kpi"><div class="label">Leads Shared</div><div class="val">4.01 L</div><div class="sub">401,119 leads</div></div>
+    <div class="kpi"><div class="label">Workable Owners</div><div class="val">1.10 L</div><div class="sub">109,741 owners</div></div>
+    <div class="kpi"><div class="label">Total Listings</div><div class="val">35,285</div><div class="sub">Up from 11,908 earlier</div></div>
+    <div class="kpi"><div class="label">Est. Revenue (@ &#8377;261)</div><div class="val">&#8377;92.09 L</div><div class="sub">&#8377;0 referral cost spent</div></div>
+  </div>
+  <div class="grid-2" style="margin-top:16px;">
+    <div class="card">
+      <h3>Organic Referral Growth (Earlier vs Till Nov-2026)</h3>
+      <canvas id="refChart"></canvas>
+    </div>
+    <div class="card">
+      <h3>Proposed Referral Program Structure</h3>
+      <div class="evidence-box" style="margin-top:0;">
+        <h3>Zero-Cost Proof &rarr; Incentivized Scale</h3>
+        <p>Even with <strong>&#8377;0 referral spend</strong>, 315 referred ABs delivered <strong>35,285 listings</strong> and <strong>&#8377;92.09 Lakhs</strong> in estimated revenue.</p>
+      </div>
+      <ul style="margin-top:14px;padding-left:18px;color:#cbd5e1;font-size:0.92rem;line-height:1.8;">
+        <li><strong>New Referred AB Bonus:</strong> <strong>&#8377;400</strong> to each AB who joins through the Referral Program.</li>
+        <li><strong>Referrer Incentive:</strong> <strong>&#8377;100 per apartment listing</strong> to the referrer AB for every listing brought by their referred AB.</li>
+        <li><strong>Why It Works:</strong> Aligns referrer incentives with <em>verified listings</em> (not just signups), while &#8377;400 onboarding bonus drives fast activation.</li>
+      </ul>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -417,6 +445,25 @@
   }
   renderMoM();
 
+</script>
+<script>
+  new Chart(document.getElementById('refChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Earlier (Referred AB Sheet)', 'Updated (Till Nov-2026)'],
+      datasets: [
+        { label: 'Total Listings', data: [11908, 35285], backgroundColor: 'rgba(56, 189, 248, 0.80)' }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { labels: { color: '#e2e8f0' } } },
+      scales: {
+        x: { ticks: { color: '#94a3b8' }, grid: { color: '#283548' } },
+        y: { ticks: { color: '#94a3b8' }, grid: { color: '#283548' } }
+      }
+    }
+  });
 </script>
 </body>
 </html>
