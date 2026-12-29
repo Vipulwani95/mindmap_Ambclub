@@ -5,48 +5,55 @@
 <title>Ambassador Cohort Retention (30D / 60D / 90D)</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 900px; margin: 36px auto; padding: 0 20px; color: #1e293b; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 960px; margin: 36px auto; padding: 0 20px; color: #1e293b; }
   h1 { font-size: 22px; margin-bottom: 4px; }
   .sub { color: #64748b; font-size: 14px; margin-bottom: 24px; }
   h2 { font-size: 17px; margin-top: 32px; margin-bottom: 12px; }
   table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
   th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
   th { font-weight: 600; color: #334155; border-bottom: 2px solid #cbd5e1; }
-  .chart-box { position: relative; height: 320px; margin-bottom: 32px; }
+  .chart-box { position: relative; height: 340px; margin-bottom: 32px; }
 </style>
 </head>
 <body>
   <h1>Ambassador Cohort Retention Report</h1>
-  <div class="sub">Period: <b>Jun 2022 – Aug 2026</b> onboarding cohorts (evaluated through <b>Nov 2026</b>, &ge;90 days history) | Activated Ambassadors = <b>8,868</b></div>
+  <div class="sub">Period: <b>Jun 2022 – Aug 2026</b> onboarding cohorts (evaluated through <b>Nov 2026</b>, &ge;90 days history) | Activated = <b>8,868</b> (Joining Bonus: <b>370</b> | Non-JB: <b>8,498</b>)</div>
 
-  <h2>1. Cohort Retention Table</h2>
+  <h2>1. Cohort Retention Table (Overall vs. Joining Bonus)</h2>
   <table>
-    <thead><tr><th>Retention Period</th><th>Active Ambassadors</th><th>Inactive / Churned</th><th>Retention Rate</th></tr></thead>
+    <thead>
+      <tr>
+        <th>Retention Period</th>
+        <th>Overall Active</th><th>Overall %</th>
+        <th>Joining Bonus Active</th><th>Joining Bonus %</th>
+        <th>Non-JB Active</th><th>Non-JB %</th>
+      </tr>
+    </thead>
     <tbody>
-      <tr><td>Day 0 (Baseline)</td><td>8,868</td><td>0</td><td>100.0%</td></tr>
-      <tr><td>Day 30 (M+1)</td><td>3,611</td><td>5,257</td><td>40.7%</td></tr>
-      <tr><td>Day 60 (M+2)</td><td>2,151</td><td>6,717</td><td>24.3%</td></tr>
-      <tr><td>Day 90 (M+3)</td><td>1,544</td><td>7,324</td><td>17.4%</td></tr>
+      <tr><td>Day 0 (Baseline)</td><td>8,868</td><td>100.0%</td><td>370</td><td>100.0%</td><td>8,498</td><td>100.0%</td></tr>
+      <tr><td>Day 30 (M+1)</td><td>3,611</td><td>40.7%</td><td>194</td><td>52.4%</td><td>3,417</td><td>40.2%</td></tr>
+      <tr><td>Day 60 (M+2)</td><td>2,151</td><td>24.3%</td><td>76</td><td>20.5%</td><td>2,075</td><td>24.4%</td></tr>
+      <tr><td>Day 90 (M+3)</td><td>1,544</td><td>17.4%</td><td>40</td><td>10.8%</td><td>1,504</td><td>17.7%</td></tr>
     </tbody>
   </table>
 
-  <h2>2. Retention Curve</h2>
+  <h2>2. Retention Curve: Joining Bonus vs. Non-Joining Bonus</h2>
   <div class="chart-box"><canvas id="curveChart"></canvas></div>
 
-  <h2>3. Active vs. Churned (Inactive) Ambassadors</h2>
+  <h2>3. Active vs. Churned (Inactive) Ambassadors — Overall</h2>
   <div class="chart-box"><canvas id="barChart"></canvas></div>
 
 <script>
 const labels = ['Day 0', 'Day 30', 'Day 60', 'Day 90'];
-const active = [8868, 3611, 2151, 1544];
-const inactive = [0, 5257, 6717, 7324];
-const rates = [100.0, 40.7, 24.3, 17.4];
-
 new Chart(document.getElementById('curveChart'), {
   type: 'line',
   data: {
     labels,
-    datasets: [{ label: 'Retention %', data: rates, borderColor: '#0d9488', backgroundColor: '#0d9488', tension: 0, pointRadius: 5 }]
+    datasets: [
+      { label: 'Joining Bonus % (n=370)', data: [100.0, 52.4, 20.5, 10.8], borderColor: '#f59e0b', backgroundColor: '#f59e0b', tension: 0, pointRadius: 5, borderWidth: 3 },
+      { label: 'Non-Joining Bonus % (n=8,498)', data: [100.0, 40.2, 24.4, 17.7], borderColor: '#0d9488', backgroundColor: '#0d9488', tension: 0, pointRadius: 5, borderWidth: 2 },
+      { label: 'Overall % (n=8,868)', data: [100.0, 40.7, 24.3, 17.4], borderColor: '#6366f1', backgroundColor: '#6366f1', borderDash: [5, 5], tension: 0, pointRadius: 4, borderWidth: 2 }
+    ]
   },
   options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100, ticks: { callback: v => v + '%' } } } }
 });
@@ -56,8 +63,8 @@ new Chart(document.getElementById('barChart'), {
   data: {
     labels,
     datasets: [
-      { label: 'Active Ambassadors', data: active, backgroundColor: '#0d9488' },
-      { label: 'Inactive / Churned', data: inactive, backgroundColor: '#6366f1' }
+      { label: 'Active Ambassadors', data: [8868, 3611, 2151, 1544], backgroundColor: '#0d9488' },
+      { label: 'Inactive / Churned', data: [0, 5257, 6717, 7324], backgroundColor: '#6366f1' }
     ]
   },
   options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
