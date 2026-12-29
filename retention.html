@@ -19,18 +19,18 @@
   <h1>Ambassador Cohort Retention &amp; Initiative Comparison</h1>
   <div class="sub">Period: <b>Jun 2022 – Aug 2026</b> onboarding cohorts (evaluated through <b>Nov 2026</b>, &ge;90 days history) | Total Activated = <b>8,868</b></div>
 
-  <h2>1. Joining Bonus (n=370) vs. Non-JB Unpaid (n=6,929) &amp; Non-JB All (n=8,498)</h2>
+  <h2>1. Joining Bonus (n=369) vs. Non-JB Unpaid (n=6,929) &amp; Non-JB All (n=8,498)</h2>
   <table>
     <thead><tr><th>Metric</th><th>Joining Bonus</th><th>Non-JB Unpaid</th><th>Non-JB All</th></tr></thead>
     <tbody>
-      <tr><td>Day 0 (Baseline)</td><td>370 (100.0%)</td><td>6,929 (100.0%)</td><td>8,498 (100.0%)</td></tr>
-      <tr><td>Day 30 (M+1)</td><td>194 (<b>52.4%</b>)</td><td>2,051 (29.6%)</td><td>3,417 (40.2%)</td></tr>
-      <tr><td>Day 60 (M+2)</td><td>76 (<b>20.5%</b>)</td><td>886 (12.8%)</td><td>2,075 (24.4%)</td></tr>
-      <tr><td>Day 90 (M+3)</td><td>40 (<b>10.8%</b>)</td><td>475 (6.9%)</td><td>1,504 (17.7%)</td></tr>
-      <tr><td>Avg Active Days / AB</td><td><b>5.98</b></td><td>2.19</td><td>9.80</td></tr>
-      <tr><td>Avg Leads / AB (Unique Owners)</td><td><b>109.01</b></td><td>8.33</td><td>262.11</td></tr>
-      <tr><td>Avg Workable / AB</td><td><b>70.92</b></td><td>2.91</td><td>129.81</td></tr>
-      <tr><td>Avg Listings / AB</td><td><b>4.53</b></td><td>0.31</td><td>28.42</td></tr>
+      <tr><td>Day 0 (Baseline)</td><td>369 (100.0%)</td><td>6,929 (100.0%)</td><td>8,498 (100.0%)</td></tr>
+      <tr><td>Day 30 (M+1)</td><td>193 (<b>52.3%</b>)</td><td>2,051 (29.6%)</td><td>3,417 (40.2%)</td></tr>
+      <tr><td>Day 60 (M+2)</td><td>75 (<b>20.3%</b>)</td><td>886 (12.8%)</td><td>2,075 (24.4%)</td></tr>
+      <tr><td>Day 90 (M+3)</td><td>39 (<b>10.6%</b>)</td><td>475 (6.9%)</td><td>1,504 (17.7%)</td></tr>
+      <tr><td>Avg Active Days / AB</td><td><b>5.43</b></td><td>2.19</td><td>9.80</td></tr>
+      <tr><td>Avg Leads / AB (Unique Owners)</td><td><b>25.43</b></td><td>8.33</td><td>262.11</td></tr>
+      <tr><td>Avg Workable / AB</td><td><b>10.75</b></td><td>2.91</td><td>129.81</td></tr>
+      <tr><td>Avg Listings / AB</td><td><b>1.86</b></td><td>0.31</td><td>28.42</td></tr>
     </tbody>
   </table>
   <div class="chart-box"><canvas id="jbChart"></canvas></div>
@@ -61,7 +61,7 @@ new Chart(document.getElementById('jbChart'), {
   data: {
     labels,
     datasets: [
-      { label: 'Joining Bonus % (n=370)', data: [100, 52.4, 20.5, 10.8], borderColor: '#f59e0b', backgroundColor: '#f59e0b', tension: 0, pointRadius: 5, borderWidth: 3 },
+      { label: 'Joining Bonus % (n=369)', data: [100, 52.3, 20.3, 10.6], borderColor: '#f59e0b', backgroundColor: '#f59e0b', tension: 0, pointRadius: 5, borderWidth: 3 },
       { label: 'Non-JB Unpaid % (n=6,929)', data: [100, 29.6, 12.8, 6.9], borderColor: '#ef4444', backgroundColor: '#ef4444', tension: 0, pointRadius: 5, borderWidth: 2 },
       { label: 'Non-JB All % (n=8,498)', data: [100, 40.2, 24.4, 17.7], borderColor: '#0d9488', backgroundColor: '#0d9488', borderDash: [5,5], tension: 0, pointRadius: 4, borderWidth: 2 }
     ]
